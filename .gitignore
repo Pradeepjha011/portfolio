@@ -1,0 +1,13 @@
+# Build outputs & local caches
+dist/
+.astro/
+node_modules/
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Local review archives
+website-screenshots.zip

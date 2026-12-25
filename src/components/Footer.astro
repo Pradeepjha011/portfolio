@@ -1,0 +1,56 @@
+---
+import { siteConfig } from '../config/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--color-border)] bg-[#0b0b09] py-10 md:py-12">
+  <div class="site-container flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="text-sm font-semibold text-[var(--color-ink)]">{siteConfig.identity.name}</p>
+      <p class="mt-1 text-xs text-[var(--color-ink-muted)]">
+        {siteConfig.footer.availabilityNote} &middot; Led by {siteConfig.identity.founder} &middot; &copy;{' '}
+        {currentYear} {siteConfig.footer.copyrightOwner}
+      </p>
+      {(siteConfig.contact.email || siteConfig.contact.phone) && (
+        <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--color-ink-secondary)]">
+          {siteConfig.contact.email && (
+            <a href={`mailto:${siteConfig.contact.email}`} class="hover:text-[var(--color-accent)]">
+              {siteConfig.contact.email}
+            </a>
+          )}
+          {siteConfig.contact.phone && siteConfig.contact.phoneHref && (
+            <a href={siteConfig.contact.phoneHref} class="hover:text-[var(--color-accent)]">
+              {siteConfig.contact.phone}
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6 text-xs text-[var(--color-ink-secondary)]">
+      {
+        siteConfig.navigation.map((item) => (
+          <a href={item.href} class="hover:text-[var(--color-ink)]">
+            {item.label}
+          </a>
+        ))
+      }
+      {
+        siteConfig.contact.socialLinks.map((social) => (
+          <a
+            href={social.href}
+            rel="noopener noreferrer"
+            target="_blank"
+            class="hover:text-[var(--color-ink)]"
+          >
+            {social.label}
+          </a>
+        ))
+      }
+      <a href="#top" class="text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]">
+        Back to top &uarr;
+      </a>
+    </div>
+  </div>
+</footer>

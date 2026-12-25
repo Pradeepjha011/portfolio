@@ -1,0 +1,53 @@
+---
+import { aboutContent } from '../data/capabilities';
+import { siteConfig } from '../config/site';
+import CategoryIcon from './CategoryIcon.astro';
+
+const principleIcons = ['compass', 'check', 'layers'];
+---
+
+<section id="about" class="surface-paper bg-grid-light border-b border-[var(--color-paper-border)] py-16 md:py-24">
+  <div class="site-container grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+    <div data-reveal class="lg:col-span-6">
+      <p class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent-on-paper)]">
+        <CategoryIcon kind="compass" class="h-3.5 w-3.5" />
+        <span>{aboutContent.eyebrow}</span>
+      </p>
+      <h2
+        class="font-editorial mt-3 text-[length:var(--text-3xl)] font-normal leading-[1.1] tracking-[-0.02em] text-[var(--color-paper-ink)]"
+      >
+        {aboutContent.heading}
+      </h2>
+
+      <div class="mt-6 max-w-[56ch] space-y-4 text-base leading-[1.7] text-[var(--color-paper-ink-secondary)]">
+        {aboutContent.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <p class="mt-6 text-xs font-medium tracking-[0.06em] uppercase text-[var(--color-paper-ink-muted)]">
+        Led independently by {siteConfig.identity.founder}
+      </p>
+    </div>
+
+    <div data-reveal class="flex flex-col justify-center gap-4 lg:col-span-6">
+      {
+        aboutContent.principles.map((principle, idx) => (
+          <div class="rounded-[var(--radius-md)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-5 shadow-[var(--shadow-paper-card)] sm:p-6">
+            <div class="flex items-start gap-4">
+              <span class="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-paper-border)] bg-[var(--color-paper)] text-[var(--color-accent-on-paper)]">
+                <CategoryIcon kind={principleIcons[idx] ?? 'check'} class="h-3.5 w-3.5" />
+              </span>
+              <div>
+                <h3 class="font-sans text-base font-semibold text-[var(--color-paper-ink)]">
+                  {principle.label}
+                </h3>
+                <p class="mt-1.5 text-sm leading-[1.6] text-[var(--color-paper-ink-secondary)]">
+                  {principle.detail}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

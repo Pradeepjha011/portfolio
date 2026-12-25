@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+
+<BaseLayout title="Page Not Found — Reduwork" description="The requested page could not be found.">
+  <section class="bg-grid-dark border-b border-[var(--color-border)] bg-[var(--color-bg)] py-24 md:py-32">
+    <div class="site-container max-w-2xl">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-[var(--color-accent)]">
+        404 &middot; Page not found
+      </p>
+      <h1 class="font-editorial mt-4 text-[length:var(--text-3xl)] font-normal leading-[1.1] text-[var(--color-ink)]">
+        That page does not exist.
+      </h1>
+      <p class="mt-4 text-base leading-[1.65] text-[var(--color-ink-secondary)]">
+        The link may have moved or been mistyped. You can head back to the homepage, browse the
+        built projects, or see what Reduwork builds.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-[var(--radius-xs)] bg-[var(--color-accent)] px-5 py-3 text-sm font-medium text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]"
+        >
+          <span>Back to Home</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href="/work"
+          class="inline-flex items-center rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)] hover:bg-[var(--color-surface)]"
+        >
+          View all work
+        </a>
+        <a
+          href="/what-we-do"
+          class="inline-flex items-center rounded-[var(--radius-xs)] border border-[var(--color-border)] px-5 py-3 text-sm font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+        >
+          What we do
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

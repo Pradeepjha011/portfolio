@@ -1,0 +1,364 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import CategoryIcon from '../../components/CategoryIcon.astro';
+import ProjectFlowDiagram from '../../components/work/ProjectFlowDiagram.astro';
+import { allProjects, type ProjectEntry } from '../../data/projects';
+
+export function getStaticPaths() {
+  return allProjects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      nextProject: allProjects[(index + 1) % allProjects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+  nextProject: ProjectEntry;
+}
+
+const { project, nextProject } = Astro.props;
+const displayTitle = project.clientLabel ? `${project.clientLabel} — ${project.title}` : project.title;
+
+const relatedProjects = project.relatedSlugs
+  .map((slug) => allProjects.find((item) => item.slug === slug))
+  .filter((item): item is ProjectEntry => Boolean(item));
+---
+
+<BaseLayout title={`${displayTitle} — Reduwork`} description={project.summary}>
+  <!-- Case Study Hero & Overview -->
+  <section class="bg-grid-dark border-b border-[var(--color-border)] bg-[var(--color-bg)] pt-12 pb-16 md:pt-18 md:pb-24">
+    <div class="site-container">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a
+          href={project.isExploration ? '/work#explorations' : '/work'}
+          class="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-accent)]"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>{project.isExploration ? 'Back to explorations' : 'Back to all projects'}</span>
+        </a>
+
+        <span class="rounded-[var(--radius-xs)] border border-[var(--color-accent-border)] bg-[var(--color-accent-subtle)] px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-[var(--color-accent)]">
+          {project.statusLabel}
+        </span>
+      </div>
+
+      {
+        project.isExploration && (
+          <div class="mt-6 rounded-[var(--radius-sm)] border border-[var(--color-steel)]/40 bg-[var(--color-steel-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--color-ink)]">
+            <strong class="font-semibold text-[var(--color-steel)]">Early Concept:</strong>{' '}
+            This page shows a planned workflow design, not yet a finished client build.
+          </div>
+        )
+      }
+
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs tracking-[0.1em] uppercase text-[var(--color-ink-muted)]">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-accent-border)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]">
+              <CategoryIcon kind={project.category} class="h-3.5 w-3.5" />
+            </span>
+            <span>{project.category}</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>{project.sector}</span>
+          </div>
+
+          <h1 class="font-editorial mt-3 text-[length:var(--text-hero)] font-normal leading-[1.06] tracking-[-0.025em] text-[var(--color-ink)]">
+            {displayTitle}
+          </h1>
+
+          <p class="mt-5 max-w-[56ch] text-base leading-[1.65] text-[var(--color-ink-secondary)] md:text-lg">
+            {project.headline}
+          </p>
+
+          <p class="mt-3 text-xs text-[var(--color-ink-muted)]">
+            <strong class="font-medium text-[var(--color-ink-secondary)]">Built for:</strong>{' '}
+            {project.audience}
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 lg:justify-self-end">
+          <ul class="flex flex-wrap gap-2 lg:justify-end" aria-label="Delivered scope">
+            {
+              project.deliverables.map((item) => (
+                <li class="rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-1.5 text-xs text-[var(--color-ink-secondary)]">
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-4 lg:text-right">
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 rounded-[var(--radius-xs)] bg-[var(--color-accent)] px-4 py-2 text-xs font-medium text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]"
+            >
+              <span>Discuss a similar workflow</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem / Solution / Outcome Cards -->
+      <dl class="mt-12 grid grid-cols-1 gap-6 border-t border-[var(--color-border)] pt-8 md:grid-cols-3 md:gap-8">
+        <div class="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+          <dt class="text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+            Business Problem
+          </dt>
+          <dd class="mt-2 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">{project.problem}</dd>
+        </div>
+        <div class="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+          <dt class="text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+            Solution
+          </dt>
+          <dd class="mt-2 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">{project.solution}</dd>
+        </div>
+        <div class="rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-surface)] p-5">
+          <dt class="text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-[var(--color-accent)]">
+            Outcome
+          </dt>
+          <dd class="mt-2 text-sm leading-[1.65] text-[var(--color-ink)]">{project.outcome}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Visual Gallery or Project-Specific Data-Flow Diagram (Warm Paper Surface) -->
+  <section class="surface-paper bg-grid-light border-b border-[var(--color-paper-border)] py-16 md:py-24">
+    <div class="site-container">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent-on-paper)]">
+            {project.gallery.length > 0 ? 'Screen Walkthrough' : 'Workflow'}
+          </p>
+          <h2 class="font-editorial mt-2 text-[length:var(--text-3xl)] font-normal leading-[1.12] text-[var(--color-paper-ink)]">
+            {project.gallery.length > 0
+              ? 'Screens from the tool.'
+              : 'How it works step by step.'}
+          </h2>
+        </div>
+
+        <span class="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-[var(--color-paper-ink-muted)]">
+          {project.visualDisclaimer}
+        </span>
+      </div>
+
+      {
+        project.gallery.length === 1 ? (
+          <div class="mt-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <figure class="overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-paper-border-strong)] bg-[var(--color-paper-elevated)] shadow-[var(--shadow-paper-card)] lg:col-span-7">
+              <div class="flex items-center justify-between gap-2 border-b border-[var(--color-paper-border)] px-4 py-2.5 text-xs">
+                <span class="font-medium text-[var(--color-paper-ink)]">{project.gallery[0].title}</span>
+                <CategoryIcon kind={project.category} class="h-3.5 w-3.5 text-[var(--color-paper-ink-muted)]" />
+              </div>
+              <Image
+                src={project.gallery[0].image}
+                alt={project.gallery[0].alt}
+                widths={[560, 840]}
+                sizes="(max-width: 1024px) 100vw, 660px"
+                class:list={[
+                  'aspect-[16/9] h-auto w-full',
+                  project.gallery[0].image.width / project.gallery[0].image.height > 2.02
+                    ? 'bg-[#F8FAFC] object-contain p-1.5'
+                    : 'object-cover object-top',
+                ]}
+              />
+            </figure>
+
+            <div class="rounded-[var(--radius-md)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-6 shadow-[var(--shadow-paper-card)] lg:col-span-5">
+              <p class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--color-accent-on-paper)]">
+                System Preview
+              </p>
+              <h3 class="font-editorial mt-2 text-2xl font-normal text-[var(--color-paper-ink)]">
+                {project.gallery[0].title}
+              </h3>
+              <p class="mt-3 text-sm leading-[1.65] text-[var(--color-paper-ink-secondary)]">
+                {project.gallery[0].caption}
+              </p>
+              <p class="mt-4 border-t border-[var(--color-paper-border)] pt-3 text-xs text-[var(--color-paper-ink-muted)]">
+                {project.visualDisclaimer}
+              </p>
+            </div>
+          </div>
+        ) : project.gallery.length > 1 ? (
+          <div
+            class:list={[
+              'mt-10 grid grid-cols-1 gap-6 md:grid-cols-2',
+              project.gallery.length >= 3 && 'lg:grid-cols-3',
+            ]}
+          >
+            {project.gallery.map((item) => (
+              <figure class="flex flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-paper-border-strong)] bg-[var(--color-paper-elevated)] shadow-[var(--shadow-paper-card)]">
+                <div>
+                  <div class="flex items-center justify-between gap-2 border-b border-[var(--color-paper-border)] px-4 py-2.5 text-xs">
+                    <span class="font-medium text-[var(--color-paper-ink)]">{item.title}</span>
+                    <CategoryIcon kind={project.category} class="h-3.5 w-3.5 text-[var(--color-paper-ink-muted)]" />
+                  </div>
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    widths={[480, 760]}
+                    sizes={project.gallery.length >= 3 ? '(max-width: 1024px) 100vw, 380px' : '(max-width: 768px) 100vw, 560px'}
+                    class:list={[
+                      'aspect-[16/9] h-auto w-full',
+                      item.image.width / item.image.height > 2.02
+                        ? 'bg-[#F8FAFC] object-contain p-1.5'
+                        : 'object-cover object-top',
+                    ]}
+                  />
+                </div>
+                <figcaption class="border-t border-[var(--color-paper-border)] px-4 py-3 text-xs leading-relaxed text-[var(--color-paper-ink-secondary)]">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="mt-10">
+            <ProjectFlowDiagram
+              steps={project.steps}
+              disclaimer={project.visualDisclaimer}
+              theme="paper"
+            />
+          </div>
+        )
+      }
+
+      <!-- Key Functionality, Workflow Steps, Evidence & Limitations -->
+      <div class="mt-14 grid grid-cols-1 gap-8 border-t border-[var(--color-paper-border)] pt-12 lg:grid-cols-12">
+        <div class="space-y-8 lg:col-span-6">
+          <div>
+            <h2 class="font-editorial text-2xl text-[var(--color-paper-ink)]">Key functionality</h2>
+            <ul class="mt-4 space-y-2.5 text-sm leading-[1.6] text-[var(--color-paper-ink-secondary)]">
+              {
+                project.capabilities.map((cap) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 shrink-0 text-[var(--color-accent-on-paper)]">
+                      <CategoryIcon kind="check" class="h-4 w-4" />
+                    </span>
+                    <span>{cap}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="font-editorial text-2xl text-[var(--color-paper-ink)]">Process &amp; workflow</h2>
+            <ol class="mt-4 space-y-3">
+              {
+                project.steps.map((st) => (
+                  <li class="rounded-[var(--radius-xs)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-3.5">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-semibold text-[var(--color-paper-ink)]">
+                        {st.label}
+                      </span>
+                      <span class="font-mono text-[0.625rem] uppercase tracking-[0.06em] text-[var(--color-paper-ink-muted)]">
+                        {st.kind}
+                      </span>
+                    </div>
+                    <p class="mt-1 text-xs leading-relaxed text-[var(--color-paper-ink-secondary)]">
+                      {st.detail}
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+
+        <div class="space-y-6 lg:col-span-6">
+          {
+            project.technologyNote && (
+              <div class="rounded-[var(--radius-sm)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-5">
+                <h2 class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-paper-ink-muted)]">
+                  How it runs
+                </h2>
+                <p class="mt-2 text-sm leading-[1.6] text-[var(--color-paper-ink-secondary)]">
+                  {project.technologyNote}
+                </p>
+              </div>
+            )
+          }
+
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-sage-on-paper)]">
+              Status &amp; Scope
+            </h2>
+            <p class="mt-2 text-sm leading-[1.65] text-[var(--color-paper-ink-secondary)]">
+              {project.evidence}
+            </p>
+          </div>
+
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-paper-border-strong)] bg-[var(--color-paper-subtle)] p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-accent-on-paper)]">
+              Practical Boundaries
+            </h2>
+            <p class="mt-2 text-sm leading-[1.65] text-[var(--color-paper-ink)]">
+              {project.limitations}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Projects -->
+      {
+        relatedProjects.length > 0 && (
+          <div class="mt-14 border-t border-[var(--color-paper-border)] pt-10">
+            <h2 class="font-editorial text-2xl text-[var(--color-paper-ink)]">Related workflows</h2>
+            <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {relatedProjects.map((rel) => (
+                <a
+                  href={`/work/${rel.slug}`}
+                  class="group flex flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-4 transition-colors hover:border-[var(--color-accent-on-paper)]"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2 text-[0.6875rem] text-[var(--color-paper-ink-muted)]">
+                      <span class="inline-flex items-center gap-1.5">
+                        <CategoryIcon kind={rel.category} class="h-3.5 w-3.5 text-[var(--color-accent-on-paper)]" />
+                        <span>{rel.category}</span>
+                      </span>
+                      <span>{rel.statusLabel}</span>
+                    </div>
+                    <p class="mt-2 text-sm font-semibold text-[var(--color-paper-ink)] group-hover:text-[var(--color-accent-on-paper)]">
+                      {rel.title}
+                    </p>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--color-paper-ink-secondary)]">
+                      {rel.summary}
+                    </p>
+                  </div>
+                  <span class="mt-3 text-xs font-medium text-[var(--color-accent-on-paper)]">
+                    Open &rarr;
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <!-- Bottom Navigation -->
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-paper-border)] pt-8">
+        <a
+          href="/work"
+          class="text-sm font-medium text-[var(--color-paper-ink-secondary)] hover:text-[var(--color-paper-ink)]"
+        >
+          &larr; All projects
+        </a>
+        <a
+          href={`/work/${nextProject.slug}`}
+          class="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-accent-on-paper)] hover:underline"
+        >
+          <span>Next: {nextProject.title}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

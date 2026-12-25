@@ -1,0 +1,502 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
+import { siteConfig } from '../config/site';
+
+interface ServicePractice {
+  category:
+    | 'Compliance & Portals'
+    | 'Document Intelligence'
+    | 'Finance & Accounting'
+    | 'Communication & Research'
+    | 'Web & Specialist Systems';
+  title: string;
+  headline: string;
+  description: string;
+  inputs: string[];
+  deliverables: string[];
+  boundary: string;
+  examples: ReadonlyArray<{ label: string; href: string }>;
+}
+
+const services: ServicePractice[] = [
+  {
+    category: 'Compliance & Portals',
+    title: 'Compliance & Portal Operations',
+    headline: 'Keep filings, notices, and portal checks in one clear queue.',
+    description:
+      'Checking dozens of GST, tribunal, MPCB, or state portal accounts one by one burns hours every week. We build local browser tools and dashboards that pull status updates and PDFs into one searchable place.',
+    inputs: [
+      'Client portal logins and GSTIN lists',
+      'Master compliance spreadsheets',
+      'Tribunal PDFs and consent search tables',
+    ],
+    deliverables: [
+      'Searchable notice and due-date queues',
+      'Assisted portal form pre-filling from Excel',
+      'Clear logs separating complete and pending cases',
+    ],
+    boundary:
+      'Portal logins, OTPs, and CAPTCHAs always stay with your staff on their own computer.',
+    examples: [
+      { label: 'GST Notice Automation', href: '/work/gst-notice-automation' },
+      { label: 'MPCB Consent Retrieval', href: '/work/mpcb-consent-retrieval' },
+      { label: 'MAITRI Portal Assistant', href: '/work/maitri-portal-form-automation' },
+      { label: 'GSTAT Cause List Matching', href: '/work/gstat-cause-list-matching' },
+    ],
+  },
+  {
+    category: 'Document Intelligence',
+    title: 'Document Extraction & Word Annexures',
+    headline: 'Turn PDFs, utility bills, and challans into Excel sheets and Word packs.',
+    description:
+      'Copying figures from notices, challans, electricity bills, and cheques into spreadsheets and Word templates invites typos. We build format-specific extractors with review checks and batch Word generation.',
+    inputs: [
+      'Digital text-based GST notice PDFs',
+      'Regional electricity bills and payment challans',
+      'Cancelled cheque photos and Excel master lists',
+    ],
+    deliverables: [
+      'Clean Excel registers and CSV exports',
+      'Batch-filled Word annexure packs (Annexure A to D)',
+      'Clear flags wherever a scan or cell needs review',
+    ],
+    boundary:
+      'Digital text PDFs use rule-based extraction; scanned papers and cheques always route to staff review before final use.',
+    examples: [
+      {
+        label: 'GST PDF-to-Excel Extractor',
+        href: '/work/document-intelligence-gst-pdf-to-excel',
+      },
+      {
+        label: 'Bills, Challans & Annexures Suite',
+        href: '/work/business-document-and-annexure-automation',
+      },
+    ],
+  },
+  {
+    category: 'Finance & Accounting',
+    title: 'Accounting & Reconciliation Tools',
+    headline: 'Turn broker contract notes and bank files into audit-ready schedules.',
+    description:
+      'Tax teams spend long hours reconciling share lots, futures rollovers, and brokerage fees across mismatched spreadsheets. We build accounting workbenches tailored around Indian tax and audit rules.',
+    inputs: [
+      'Broker contract notes and trade exports',
+      'Opening balances and charge ledgers',
+      'Bank statement and payment files',
+    ],
+    deliverables: [
+      'FIFO equity lot and F&O turnover schedules',
+      'Fee checks that spot mismatched workbook lines',
+      'Clean Excel and PDF working papers',
+    ],
+    boundary:
+      'Gives CAs and finance staff clean working papers ready for final sign-off.',
+    examples: [
+      { label: 'Equity & F&O Portfolio Accounting', href: '/work/equity-fo-portfolio-accounting' },
+      { label: 'Payment Matching (Concept)', href: '/work/payment-reconciliation' },
+    ],
+  },
+  {
+    category: 'Communication & Research',
+    title: 'Outreach, Team Messaging & Research',
+    headline: 'Manage client replies, email campaigns, and company research in one place.',
+    description:
+      'Sharing one phone or juggling messy outreach spreadsheets makes it easy to miss replies or duplicate lookups. We build shared WhatsApp inboxes, campaign tools, and clean company research exports.',
+    inputs: [
+      'Contact CSV sheets and approved templates',
+      'Opted-in WhatsApp Cloud API messages',
+      'Company lists for public registry lookups',
+    ],
+    deliverables: [
+      'Plain-text outreach dashboard with reply tracking',
+      'Shared team WhatsApp inbox with client notes and tags',
+      'Cleaned registry and B2B contact research tables',
+    ],
+    boundary:
+      'Works with public sources and opted-in contacts only, with manual review before sending.',
+    examples: [
+      { label: 'Email Campaign Management', href: '/work/email-campaign-management' },
+      { label: 'Shared WhatsApp Team Inbox', href: '/work/whatsapp-team-inbox' },
+      { label: 'Zauba / Registry Extractor', href: '/work/company-registry-research' },
+      { label: 'B2B Contact Research', href: '/work/business-contact-research' },
+    ],
+  },
+  {
+    category: 'Web & Specialist Systems',
+    title: 'Firm Websites, CMS & Custom Tools',
+    headline: 'Clean client-facing websites and custom tools without template bloat.',
+    description:
+      'Whether your firm needs a sharp website that partners can update easily, or a specialized internal simulator, we build fast, maintainable software without locking you into heavy subscriptions.',
+    inputs: [
+      'Practice positioning, team bios, and articles',
+      'Internal team rules and reporting formats',
+      'Specialized data feeds or historical series',
+    ],
+    deliverables: [
+      'Clean editorial firm websites with CMS editing',
+      'Fast, lightweight hosting with low maintenance',
+      'Custom backtesting and internal workflow tools',
+    ],
+    boundary:
+      'Built clean so your team owns the site and content without relying on bloated plugins.',
+    examples: [
+      { label: 'Ravi Bhadani & Partners CMS', href: '/work/legal-website-and-cms' },
+      { label: 'Strategy Backtest & Paper Runner', href: '/work/market-backtesting-paper-trading' },
+    ],
+  },
+];
+
+const sectorsServed = [
+  {
+    title: 'CA & Tax Practices',
+    detail:
+      'GST notice tracking, digital notice PDF-to-Excel tools, tribunal cause lists, and capital-gains schedules.',
+  },
+  {
+    title: 'Environmental & Industrial Consultants',
+    detail:
+      'Batch MPCB consent lookups, MAITRI form preparation, and Word Annexure A to D client packs.',
+  },
+  {
+    title: 'Law Firms & Advisory Partners',
+    detail:
+      'Credible websites paired with clean CMS editing for practice areas, leadership profiles, and updates.',
+  },
+  {
+    title: 'Operations & Growing SMEs',
+    detail:
+      'Shared WhatsApp team inboxes, simple outreach tracking, and clean company registry research sheets.',
+  },
+];
+
+const deliveryStages = [
+  {
+    tag: 'Step 1',
+    icon: 'compass',
+    title: 'Walk through the task',
+    detail:
+      'Show us the actual spreadsheets, PDFs, portals, and handoffs taking up time each week.',
+  },
+  {
+    tag: 'Step 2',
+    icon: 'layers',
+    title: 'Agree on a clear scope',
+    detail:
+      'We agree on what the software will automate, what file formats it covers, and where staff review sits.',
+  },
+  {
+    tag: 'Step 3',
+    icon: 'check',
+    title: 'Build and test on real files',
+    detail:
+      'We build in focused rounds and verify outputs using sample files so missing fields show up clearly.',
+  },
+  {
+    tag: 'Step 4',
+    icon: 'spark',
+    title: 'Hand over to your team',
+    detail:
+      'You get clean, straightforward software your staff can actually run and trust every week.',
+  },
+];
+---
+
+<BaseLayout
+  title="What We Do — Reduwork"
+  description="How Reduwork designs and builds custom automation systems, compliance dashboards, document pipelines, and editorial client websites for growing businesses."
+>
+  <!-- Hero Section (Dark Charcoal) -->
+  <section class="bg-grid-dark relative border-b border-[var(--color-border)] bg-[var(--color-bg)] pt-14 pb-16 md:pt-20 md:pb-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="h-px w-6 bg-[var(--color-accent)]" aria-hidden="true"></span>
+            <p class="text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent)]">
+              What We Do
+            </p>
+          </div>
+
+          <h1 class="font-editorial text-[length:var(--text-hero)] font-normal leading-[1.06] tracking-[-0.025em] text-[var(--color-ink)]">
+            Software built around the manual work slowing your team down.
+          </h1>
+
+          <p class="mt-5 max-w-[60ch] text-base leading-[1.65] text-[var(--color-ink-secondary)] md:text-lg">
+            Reduwork builds custom software that takes repetitive portal checks, document copying,
+            accounting schedules, and client follow-ups off your team, while keeping staff in charge
+            of every review and approval.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="/work"
+              class="inline-flex items-center gap-2 rounded-[var(--radius-xs)] bg-[var(--color-accent)] px-5 py-3 text-sm font-medium text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]"
+            >
+              <span>See our work</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] px-5 py-3 text-sm font-medium text-[var(--color-ink)] hover:border-[var(--color-ink)] hover:bg-[var(--color-surface)]"
+            >
+              Talk about a workflow
+            </a>
+          </div>
+        </div>
+
+        <aside class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 lg:col-span-4">
+          <p class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--color-accent)]">
+            How We Work
+          </p>
+          <p class="mt-2.5 text-sm leading-[1.65] text-[var(--color-ink-secondary)]">
+            Led independently by <strong class="font-medium text-[var(--color-ink)]">{siteConfig.identity.founder}</strong>.
+            You talk directly with the engineer writing your software, with no sales layers in between.
+          </p>
+          <dl class="mt-5 space-y-2.5 border-t border-[var(--color-border)] pt-4 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[var(--color-ink-muted)]">Focus</dt>
+              <dd class="font-medium text-[var(--color-ink)]">Custom tools &amp; automation</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[var(--color-ink-muted)]">Control</dt>
+              <dd class="font-medium text-[var(--color-sage)]">Staff review built in</dd>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <dt class="text-[var(--color-ink-muted)]">Setup</dt>
+              <dd class="font-medium text-[var(--color-ink)]">Local tools or web apps</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Service Areas (Warm Paper Surface) -->
+  <section class="surface-paper bg-grid-light border-b border-[var(--color-paper-border)] py-16 md:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent-on-paper)]">
+            <CategoryIcon kind="layers" class="h-3.5 w-3.5" />
+            <span>Services</span>
+          </p>
+          <h2 class="font-editorial mt-3 text-[length:var(--text-3xl)] font-normal leading-[1.1] tracking-[-0.02em] text-[var(--color-paper-ink)]">
+            Five areas where custom software pays off quickly.
+          </h2>
+        </div>
+
+        <p class="text-sm leading-[1.65] text-[var(--color-paper-ink-secondary)] lg:col-span-5">
+          Here is how we turn slow spreadsheet, PDF, and portal routines into simple tools your
+          team can trust. Click any project chip below to see the real workflow.
+        </p>
+      </div>
+
+      <div class="mt-12 space-y-6">
+        {
+          services.map((service) => (
+            <article class="rounded-[var(--radius-md)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-6 shadow-[var(--shadow-paper-card)] sm:p-8">
+              <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                  <div class="flex items-center gap-2.5 text-xs font-medium tracking-[0.08em] uppercase text-[var(--color-accent-on-paper)]">
+                    <span class="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-paper-border)] bg-[var(--color-paper)]">
+                      <CategoryIcon kind={service.category} class="h-3.5 w-3.5" />
+                    </span>
+                    <span>{service.title}</span>
+                  </div>
+
+                  <h3 class="font-editorial mt-3 text-2xl font-normal leading-[1.18] text-[var(--color-paper-ink)] sm:text-[1.65rem]">
+                    {service.headline}
+                  </h3>
+
+                  <p class="mt-3 text-sm leading-[1.68] text-[var(--color-paper-ink-secondary)]">
+                    {service.description}
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    {service.examples.map((ex) => (
+                      <a
+                        href={ex.href}
+                        class="inline-flex items-center gap-1 rounded-[var(--radius-xs)] border border-[var(--color-paper-border-strong)] bg-[var(--color-paper)] px-2.5 py-1 text-xs font-medium text-[var(--color-paper-ink)] transition-colors hover:border-[var(--color-accent-on-paper)] hover:text-[var(--color-accent-on-paper)]"
+                      >
+                        <span>{ex.label}</span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+                  <div class="rounded-[var(--radius-sm)] border border-[var(--color-paper-border)] bg-[var(--color-paper)] p-4 sm:p-5">
+                    <p class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--color-paper-ink-muted)]">
+                      What goes in
+                    </p>
+                    <ul class="mt-3 space-y-2 text-xs leading-relaxed text-[var(--color-paper-ink-secondary)]">
+                      {service.inputs.map((item) => (
+                        <li class="flex items-start gap-2">
+                          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-paper-ink-muted)]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="rounded-[var(--radius-sm)] border border-[var(--color-paper-border)] bg-[var(--color-paper)] p-4 sm:p-5">
+                    <p class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--color-sage-on-paper)]">
+                      What your team gets
+                    </p>
+                    <ul class="mt-3 space-y-2 text-xs leading-relaxed text-[var(--color-paper-ink-secondary)]">
+                      {service.deliverables.map((item) => (
+                        <li class="flex items-start gap-2">
+                          <span class="mt-0.5 shrink-0 text-[var(--color-sage-on-paper)]">
+                            <CategoryIcon kind="check" class="h-3.5 w-3.5" />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="rounded-[var(--radius-sm)] border border-[var(--color-paper-border-strong)] bg-[var(--color-paper-subtle)] p-4 sm:col-span-2">
+                    <p class="text-xs leading-[1.6] text-[var(--color-paper-ink-secondary)]">
+                      <strong class="font-semibold text-[var(--color-accent-on-paper)]">
+                        In practice:
+                      </strong>{' '}
+                      {service.boundary}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Teams Served & Engineering Principles (Dark Charcoal) -->
+  <section class="bg-grid-dark border-b border-[var(--color-border)] bg-[var(--color-bg)] py-16 md:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent)]">
+            <CategoryIcon kind="spark" class="h-3.5 w-3.5" />
+            <span>Who It Is Built For</span>
+          </p>
+          <h2 class="font-editorial mt-3 text-[length:var(--text-3xl)] font-normal leading-[1.1] tracking-[-0.02em] text-[var(--color-ink)]">
+            Tailored to document-heavy and compliance-driven teams.
+          </h2>
+
+          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {
+              sectorsServed.map((sector) => (
+                <div class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                  <h3 class="font-editorial text-xl font-normal text-[var(--color-ink)]">
+                    {sector.title}
+                  </h3>
+                  <p class="mt-2 text-xs leading-[1.65] text-[var(--color-ink-secondary)]">
+                    {sector.detail}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="flex h-full flex-col justify-between rounded-[var(--radius-md)] border border-[var(--color-accent-border)] bg-[var(--color-surface)] p-6 sm:p-8">
+            <div>
+              <p class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--color-accent)]">
+                How We Build
+              </p>
+              <h2 class="font-editorial mt-3 text-2xl font-normal leading-[1.18] text-[var(--color-ink)]">
+                Three rules every tool follows.
+              </h2>
+
+              <ul class="mt-6 space-y-4 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 shrink-0 text-[var(--color-sage)]">
+                    <CategoryIcon kind="check" class="h-4 w-4" />
+                  </span>
+                  <span>
+                    <strong class="font-medium text-[var(--color-ink)]">Nothing fails quietly:</strong>{' '}
+                    incomplete runs or missing cells stay clearly marked instead of looking done.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 shrink-0 text-[var(--color-sage)]">
+                    <CategoryIcon kind="check" class="h-4 w-4" />
+                  </span>
+                  <span>
+                    <strong class="font-medium text-[var(--color-ink)]">Matched to the real file:</strong>{' '}
+                    digital PDFs and scanned images each get their own tailored workflow.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 shrink-0 text-[var(--color-sage)]">
+                    <CategoryIcon kind="check" class="h-4 w-4" />
+                  </span>
+                  <span>
+                    <strong class="font-medium text-[var(--color-ink)]">Your logins stay yours:</strong>{' '}
+                    OTPs, CAPTCHAs, and banking approvals remain with your staff.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 border-t border-[var(--color-border)] pt-5">
+              <a
+                href="/work"
+                class="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]"
+              >
+                <span>See all 18 systems &amp; concepts</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work Together (Warm Paper) -->
+  <section class="surface-paper bg-grid-light border-b border-[var(--color-paper-border)] py-16 md:py-24">
+    <div class="site-container">
+      <div class="max-w-[54ch]">
+        <p class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent-on-paper)]">
+          <CategoryIcon kind="compass" class="h-3.5 w-3.5" />
+          <span>Process</span>
+        </p>
+        <h2 class="font-editorial mt-3 text-[length:var(--text-3xl)] font-normal leading-[1.1] tracking-[-0.02em] text-[var(--color-paper-ink)]">
+          From messy manual tasks to clean software.
+        </h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          deliveryStages.map((step) => (
+            <div class="rounded-[var(--radius-md)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-6 shadow-[var(--shadow-paper-card)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--color-accent-on-paper)]">
+                  {step.tag}
+                </span>
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-paper-border)] bg-[var(--color-paper)] text-[var(--color-accent-on-paper)]">
+                  <CategoryIcon kind={step.icon} class="h-3.5 w-3.5" />
+                </span>
+              </div>
+              <h3 class="font-editorial mt-3 text-xl font-normal text-[var(--color-paper-ink)]">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-xs leading-[1.65] text-[var(--color-paper-ink-secondary)]">
+                {step.detail}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

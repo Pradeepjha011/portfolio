@@ -1,0 +1,345 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import CategoryIcon from '../../components/CategoryIcon.astro';
+import ProjectFlowDiagram from '../../components/work/ProjectFlowDiagram.astro';
+import {
+  implementedProjects,
+  explorationProjects,
+  PROJECT_CATEGORIES,
+  type ProjectStatus,
+} from '../../data/projects';
+
+const statusBadgeClass = (status: ProjectStatus) => {
+  switch (status) {
+    case 'client-used':
+      return 'border-[var(--color-sage)]/40 bg-[var(--color-sage-subtle)] text-[var(--color-sage)]';
+    case 'built-tested':
+      return 'border-[var(--color-accent-border)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]';
+    case 'in-development':
+      return 'border-[var(--color-steel)]/40 bg-[var(--color-steel-subtle)] text-[var(--color-steel)]';
+    case 'prototype':
+    default:
+      return 'border-[var(--color-border-strong)] bg-[var(--color-bg)] text-[var(--color-ink-secondary)]';
+  }
+};
+---
+
+<BaseLayout
+  title="All Projects — Reduwork"
+  description="Complete Reduwork portfolio across GST compliance, document extraction, finance, business research, and client web systems."
+>
+  <!-- Implemented & Active Systems Section -->
+  <section class="bg-grid-dark border-b border-[var(--color-border)] bg-[var(--color-bg)] pt-14 pb-16 md:pt-20 md:pb-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="h-px w-6 bg-[var(--color-accent)]" aria-hidden="true"></span>
+            <p class="text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent)]">
+              Work
+            </p>
+          </div>
+
+          <h1 class="font-editorial text-[length:var(--text-hero)] font-normal leading-[1.06] tracking-[-0.025em] text-[var(--color-ink)]">
+            Built systems and working prototypes.
+          </h1>
+
+          <p class="mt-5 max-w-[58ch] text-base leading-[1.65] text-[var(--color-ink-secondary)] md:text-lg">
+            Tools built for CA offices, environmental consultants, legal firms, and growing teams.
+            Early ideas sit separately under{' '}
+            <a href="#explorations" class="text-[var(--color-accent)] underline underline-offset-4">
+              Early Concepts
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 lg:col-span-4">
+          <p class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-[var(--color-ink-muted)]">
+            At a glance
+          </p>
+          <p class="mt-1.5 text-sm text-[var(--color-ink)]">
+            <strong>{implementedProjects.length}</strong> working systems &amp; prototypes &middot;{' '}
+            <strong>{explorationProjects.length}</strong> early concepts
+          </p>
+        </div>
+      </div>
+
+      <!-- Slim Editorial Category Strip -->
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-3">
+        <nav
+          class="flex flex-wrap items-center gap-x-6 gap-y-2"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          <button
+            type="button"
+            data-filter-category="all"
+            aria-pressed="true"
+            class="filter-tab pb-1 text-xs font-medium tracking-[0.02em] transition-colors"
+          >
+            All ({implementedProjects.length})
+          </button>
+          {
+            PROJECT_CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                data-filter-category={cat}
+                aria-pressed="false"
+                class="filter-tab pb-1 text-xs font-medium tracking-[0.02em] transition-colors"
+              >
+                {cat}
+              </button>
+            ))
+          }
+        </nav>
+
+        <p id="work-filter-count" class="font-mono text-xs text-[var(--color-ink-muted)]">
+          Showing {implementedProjects.length} projects
+        </p>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div
+        id="work-empty-state"
+        hidden
+        class="mt-8 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center"
+      >
+        <p class="text-base text-[var(--color-ink)]">
+          No implemented projects match this category.
+        </p>
+        <button
+          id="work-reset-filters"
+          type="button"
+          class="mt-4 rounded-[var(--radius-xs)] bg-[var(--color-accent)] px-4 py-2 text-xs font-medium text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]"
+        >
+          Show all projects
+        </button>
+      </div>
+
+      <!-- Implemented Projects Grid -->
+      <div id="work-projects-grid" class="mt-8 grid grid-cols-1 gap-7 lg:grid-cols-2">
+        {
+          implementedProjects.map((project) => (
+            <article
+              data-project-card
+              data-category={project.category}
+              data-status={project.status}
+              class="group flex flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors hover:border-[var(--color-accent-border)]"
+            >
+              <div>
+                <div class="overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)]">
+                  {project.heroVisual ? (
+                    <Image
+                      src={project.heroVisual.image}
+                      alt={project.heroVisual.alt}
+                      widths={[640, 1024]}
+                      sizes="(max-width: 1024px) 100vw, 580px"
+                      class:list={[
+                        'aspect-[16/9] h-auto w-full transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.02]',
+                        project.heroVisual.image.width / project.heroVisual.image.height > 2.02
+                          ? 'bg-[#F8FAFC] object-contain p-1.5'
+                          : 'object-cover object-top',
+                      ]}
+                    />
+                  ) : (
+                    <div class="p-4 sm:p-5">
+                      <ProjectFlowDiagram steps={project.steps} compact />
+                    </div>
+                  )}
+                </div>
+
+                <div class="p-6 sm:p-7">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 text-xs tracking-[0.08em] uppercase text-[var(--color-ink-muted)]">
+                      <span class="inline-flex h-5 w-5 items-center justify-center rounded-[var(--radius-xs)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]">
+                        <CategoryIcon kind={project.category} class="h-3.5 w-3.5" />
+                      </span>
+                      <span>{project.category}</span>
+                    </div>
+
+                    <span
+                      class:list={[
+                        'rounded-[var(--radius-xs)] border px-2 py-0.5 font-mono text-[0.625rem] font-medium uppercase tracking-[0.06em]',
+                        statusBadgeClass(project.status),
+                      ]}
+                    >
+                      {project.statusLabel}
+                    </span>
+                  </div>
+
+                  <h2 class="font-editorial mt-3 text-2xl font-normal leading-[1.18] text-[var(--color-ink)]">
+                    <a href={`/work/${project.slug}`} class="hover:text-[var(--color-accent)]">
+                      {project.clientLabel ? `${project.clientLabel} — ${project.title}` : project.title}
+                    </a>
+                  </h2>
+
+                  <p class="mt-2.5 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                    {project.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] px-6 py-4 sm:px-7">
+                <span class="text-xs text-[var(--color-ink-muted)]">
+                  {project.gallery.length > 0
+                    ? `${project.gallery.length} screenshots included`
+                    : `${project.steps.length}-stage workflow`}
+                </span>
+                <a
+                  href={`/work/${project.slug}`}
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]"
+                >
+                  <span>Open case study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Separate Explorations & Concepts Section -->
+  <section id="explorations" class="surface-paper bg-grid-light border-b border-[var(--color-paper-border)] py-16 md:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase text-[var(--color-accent-on-paper)]">
+            <CategoryIcon kind="compass" class="h-3.5 w-3.5" />
+            <span>Early Concepts</span>
+          </p>
+          <h2 class="font-editorial mt-3 text-[length:var(--text-3xl)] font-normal leading-[1.1] tracking-[-0.02em] text-[var(--color-paper-ink)]">
+            Planned workflows and early concepts.
+          </h2>
+        </div>
+
+        <p class="text-sm leading-[1.65] text-[var(--color-paper-ink-secondary)] lg:col-span-5">
+          Proposed solutions and feasibility designs kept separate from finished client work.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          explorationProjects.map((project) => (
+            <article class="flex flex-col justify-between rounded-[var(--radius-md)] border border-[var(--color-paper-border)] bg-[var(--color-paper-elevated)] p-6 shadow-[var(--shadow-paper-card)]">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-xs tracking-[0.08em] uppercase text-[var(--color-paper-ink-muted)]">
+                    <span class="inline-flex h-5 w-5 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-paper-border)] bg-[var(--color-paper)] text-[var(--color-accent-on-paper)]">
+                      <CategoryIcon kind={project.category} class="h-3.5 w-3.5" />
+                    </span>
+                    <span>{project.category}</span>
+                  </div>
+
+                  <span class="rounded-[var(--radius-xs)] border border-[var(--color-paper-border-strong)] bg-[var(--color-paper)] px-2 py-0.5 font-mono text-[0.625rem] font-medium uppercase tracking-[0.06em] text-[var(--color-paper-ink-secondary)]">
+                    {project.statusLabel}
+                  </span>
+                </div>
+
+                <h3 class="font-editorial mt-3 text-2xl font-normal leading-[1.18] text-[var(--color-paper-ink)]">
+                  <a href={`/work/${project.slug}`} class="hover:text-[var(--color-accent-on-paper)]">
+                    {project.title}
+                  </a>
+                </h3>
+
+                <p class="mt-2.5 text-sm leading-[1.6] text-[var(--color-paper-ink-secondary)]">
+                  {project.summary}
+                </p>
+
+                <div class="mt-4">
+                  <ProjectFlowDiagram steps={project.steps} compact theme="paper" />
+                </div>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between gap-3 border-t border-[var(--color-paper-border)] pt-4">
+                <span class="text-xs text-[var(--color-paper-ink-muted)]">
+                  {project.audience}
+                </span>
+                <a
+                  href={`/work/${project.slug}`}
+                  class="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[var(--color-accent-on-paper)] hover:underline"
+                >
+                  <span>View concept</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>
+
+<style>
+  .filter-tab {
+    position: relative;
+    color: var(--color-ink-muted);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .filter-tab:hover {
+    color: var(--color-ink);
+  }
+
+  .filter-tab[aria-pressed='true'] {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+</style>
+
+<script>
+  const catButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-category]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-project-card]');
+  const countEl = document.getElementById('work-filter-count');
+  const emptyEl = document.getElementById('work-empty-state');
+  const resetBtn = document.getElementById('work-reset-filters');
+
+  let activeCategory = 'all';
+
+  const applyFilters = () => {
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cat = card.getAttribute('data-category');
+      const show = activeCategory === 'all' || cat === activeCategory;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent =
+        activeCategory === 'all'
+          ? `Showing ${cards.length} projects`
+          : `Showing ${visibleCount} of ${cards.length} projects`;
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visibleCount > 0;
+    }
+  };
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-filter-category') || 'all';
+      catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilters();
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      activeCategory = 'all';
+      catButtons.forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-filter-category') === 'all')),
+      );
+      applyFilters();
+    });
+  }
+</script>

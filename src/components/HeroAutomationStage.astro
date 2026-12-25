@@ -1,0 +1,296 @@
+---
+---
+
+<div
+  id="hero-automation-stage"
+  class="relative overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-surface)]/95 shadow-[var(--shadow-stage)]"
+  data-active-stage="all"
+>
+  <!-- Subtle ambient warm highlight inside stage -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_55%_15%,rgba(212,172,110,0.12),transparent_68%)]"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Interactive Stage Controls -->
+  <div
+    class="relative flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] bg-[var(--color-surface-elevated)]/90 px-4 py-3"
+  >
+    <div class="flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-[var(--color-sage)] animate-pulse-soft" aria-hidden="true"></span>
+      <span class="font-mono text-[0.6875rem] tracking-[0.06em] uppercase text-[var(--color-ink-secondary)]">
+        Automation Pipeline
+      </span>
+    </div>
+
+    <div class="flex flex-wrap gap-1" role="group" aria-label="Highlight automation stage">
+      <button
+        type="button"
+        data-stage-btn="all"
+        aria-pressed="true"
+        class="stage-btn rounded-[var(--radius-xs)] px-2 py-1 text-[0.6875rem] font-medium"
+      >
+        Full flow
+      </button>
+      <button
+        type="button"
+        data-stage-btn="inputs"
+        aria-pressed="false"
+        class="stage-btn rounded-[var(--radius-xs)] px-2 py-1 text-[0.6875rem] font-medium"
+      >
+        Inputs
+      </button>
+      <button
+        type="button"
+        data-stage-btn="engine"
+        aria-pressed="false"
+        class="stage-btn rounded-[var(--radius-xs)] px-2 py-1 text-[0.6875rem] font-medium"
+      >
+        Process
+      </button>
+      <button
+        type="button"
+        data-stage-btn="outputs"
+        aria-pressed="false"
+        class="stage-btn rounded-[var(--radius-xs)] px-2 py-1 text-[0.6875rem] font-medium"
+      >
+        Results
+      </button>
+    </div>
+  </div>
+
+  <!-- Visual Stage Canvas -->
+  <div class="relative p-4 sm:p-5">
+    <div class="grid grid-cols-1 items-center gap-3 md:grid-cols-[1fr_1.75rem_1.05fr_1.75rem_1fr] md:gap-0">
+      <!-- STAGE 1: MANUAL INPUTS -->
+      <div
+        data-stage-card="inputs"
+        class="stage-card min-w-0 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)]/80 p-3.5"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[0.625rem] tracking-[0.08em] uppercase text-[var(--color-steel)]">
+            Inputs
+          </span>
+          <span class="rounded-[var(--radius-xs)] bg-[var(--color-steel-subtle)] px-1.5 py-0.5 text-[0.625rem] text-[var(--color-steel)]">
+            Raw
+          </span>
+        </div>
+
+        <div class="mt-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-2">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="h-3.5 w-3 shrink-0 rounded-[2px] border border-[var(--color-steel)]/60 bg-[var(--color-steel-subtle)]"></span>
+              <span class="truncate font-mono text-[0.65rem] text-[var(--color-ink-secondary)]">
+                GST_Notice.pdf
+              </span>
+            </div>
+            <span class="shrink-0 text-[0.625rem] text-[var(--color-ink-muted)]">PDF</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-2">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="h-3.5 w-3 shrink-0 rounded-[2px] border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)]"></span>
+              <span class="truncate font-mono text-[0.65rem] text-[var(--color-ink-secondary)]">
+                Filing_28p.pdf
+              </span>
+            </div>
+            <span class="shrink-0 text-[0.625rem] text-[var(--color-ink-muted)]">28p</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 rounded-[var(--radius-xs)] border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-2">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="h-3.5 w-3 shrink-0 rounded-[2px] border border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)]"></span>
+              <span class="truncate font-mono text-[0.65rem] text-[var(--color-ink-secondary)]">
+                Client_List.csv
+              </span>
+            </div>
+            <span class="shrink-0 text-[0.625rem] text-[var(--color-ink-muted)]">Sheet</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR 1 (Horizontal on md+, Vertical on mobile) -->
+      <div class="flex items-center justify-center py-0.5 md:py-0" aria-hidden="true">
+        <svg class="hidden h-8 w-7 md:block" viewBox="0 0 28 32" fill="none">
+          <path d="M1 16H27" stroke="rgba(244,240,232,0.16)" stroke-width="1.5" />
+          <path d="M1 16H27" stroke="#D4AC6E" stroke-width="1.75" class="animate-flow" />
+          <circle cx="23" cy="16" r="2.2" fill="#D4AC6E" class="animate-pulse-soft" />
+        </svg>
+        <svg class="h-6 w-6 md:hidden" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2V22" stroke="rgba(244,240,232,0.16)" stroke-width="1.5" />
+          <path d="M12 2V22" stroke="#D4AC6E" stroke-width="1.75" class="animate-flow" />
+          <circle cx="12" cy="19" r="2.2" fill="#D4AC6E" class="animate-pulse-soft" />
+        </svg>
+      </div>
+
+      <!-- STAGE 2: AUTOMATED PROCESSING -->
+      <div
+        data-stage-card="engine"
+        class="stage-card relative min-w-0 rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-gradient-to-b from-[var(--color-surface-elevated)] to-[var(--color-bg)] p-3.5 shadow-[0_0_32px_-14px_rgba(212,172,110,0.35)]"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[0.625rem] tracking-[0.08em] uppercase text-[var(--color-accent)]">
+            Process
+          </span>
+          <span class="rounded-[var(--radius-xs)] bg-[var(--color-accent-subtle)] px-1.5 py-0.5 text-[0.625rem] text-[var(--color-accent)]">
+            Auto
+          </span>
+        </div>
+
+        <p class="mt-2.5 text-xs font-medium text-[var(--color-ink)]">
+          Custom Software Rules
+        </p>
+
+        <ul class="mt-2.5 space-y-1.5 text-[0.6875rem] text-[var(--color-ink-secondary)]">
+          <li class="flex items-center gap-2 rounded-[var(--radius-xs)] bg-[var(--color-bg)]/65 px-2.5 py-1.5">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span>
+            <span>Extract &amp; normalise tables</span>
+          </li>
+          <li class="flex items-center gap-2 rounded-[var(--radius-xs)] bg-[var(--color-bg)]/65 px-2.5 py-1.5">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]"></span>
+            <span>Check totals &amp; deadlines</span>
+          </li>
+          <li class="flex items-center gap-2 rounded-[var(--radius-xs)] bg-[var(--color-bg)]/65 px-2.5 py-1.5">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-sage)]"></span>
+            <span>Route to structured outputs</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CONNECTOR 2 -->
+      <div class="flex items-center justify-center py-0.5 md:py-0" aria-hidden="true">
+        <svg class="hidden h-8 w-7 md:block" viewBox="0 0 28 32" fill="none">
+          <path d="M1 16H27" stroke="rgba(244,240,232,0.16)" stroke-width="1.5" />
+          <path d="M1 16H27" stroke="#7EA88C" stroke-width="1.75" class="animate-flow" />
+          <circle cx="23" cy="16" r="2.2" fill="#7EA88C" class="animate-pulse-soft" />
+        </svg>
+        <svg class="h-6 w-6 md:hidden" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2V22" stroke="rgba(244,240,232,0.16)" stroke-width="1.5" />
+          <path d="M12 2V22" stroke="#7EA88C" stroke-width="1.75" class="animate-flow" />
+          <circle cx="12" cy="19" r="2.2" fill="#7EA88C" class="animate-pulse-soft" />
+        </svg>
+      </div>
+
+      <!-- STAGE 3: ORGANIZED RESULTS -->
+      <div
+        data-stage-card="outputs"
+        class="stage-card min-w-0 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)]/80 p-3.5"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[0.625rem] tracking-[0.08em] uppercase text-[var(--color-sage)]">
+            Results
+          </span>
+          <span class="rounded-[var(--radius-xs)] bg-[var(--color-sage-subtle)] px-1.5 py-0.5 text-[0.625rem] text-[var(--color-sage)]">
+            Ready
+          </span>
+        </div>
+
+        <div class="mt-3 space-y-2">
+          <div class="rounded-[var(--radius-xs)] border border-[var(--color-border)] bg-[var(--color-surface)] p-2.5">
+            <div class="flex items-center justify-between gap-2 text-[0.6875rem]">
+              <span class="font-medium text-[var(--color-ink)]">Excel Ledger</span>
+              <span class="shrink-0 font-mono text-[0.625rem] text-[var(--color-sage)]">.xlsx</span>
+            </div>
+            <div class="mt-2 grid grid-cols-3 gap-1">
+              <span class="h-1.5 rounded-[1px] bg-[var(--color-sage)]/55"></span>
+              <span class="h-1.5 rounded-[1px] bg-[var(--color-border-strong)]"></span>
+              <span class="h-1.5 rounded-[1px] bg-[var(--color-border-strong)]"></span>
+            </div>
+          </div>
+
+          <div class="rounded-[var(--radius-xs)] border border-[var(--color-border)] bg-[var(--color-surface)] p-2.5">
+            <div class="flex items-center justify-between gap-2 text-[0.6875rem]">
+              <span class="font-medium text-[var(--color-ink)]">Notice Queue</span>
+              <span class="shrink-0 font-mono text-[0.625rem] text-[var(--color-accent)]">Sorted</span>
+            </div>
+            <div class="mt-2 flex items-center gap-1.5">
+              <span class="h-1.5 w-8 rounded-[1px] bg-[var(--color-accent)]/70"></span>
+              <span class="h-1.5 w-12 rounded-[1px] bg-[var(--color-border)]"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Caption & Honest Model Label -->
+    <div
+      class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3 text-xs"
+    >
+      <p id="hero-stage-caption" class="text-[var(--color-ink-secondary)]">
+        Manual PDFs, notices and sheets flow through custom rules into clean, review-ready outputs.
+      </p>
+      <span class="font-mono text-[0.625rem] tracking-[0.06em] uppercase text-[var(--color-ink-muted)]">
+        Illustrative model
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stage-btn {
+    color: var(--color-ink-muted);
+    background: transparent;
+    border: 1px solid transparent;
+  }
+
+  .stage-btn:hover {
+    color: var(--color-ink);
+    border-color: var(--color-border);
+  }
+
+  .stage-btn[aria-pressed='true'] {
+    color: var(--color-accent);
+    background-color: var(--color-accent-subtle);
+    border-color: var(--color-accent-border);
+  }
+
+  .stage-card {
+    transition:
+      opacity var(--duration-base) var(--ease-editorial),
+      transform var(--duration-base) var(--ease-editorial),
+      border-color var(--duration-base) var(--ease-editorial);
+  }
+
+  [data-active-stage='inputs'] [data-stage-card='engine'],
+  [data-active-stage='inputs'] [data-stage-card='outputs'],
+  [data-active-stage='engine'] [data-stage-card='inputs'],
+  [data-active-stage='engine'] [data-stage-card='outputs'],
+  [data-active-stage='outputs'] [data-stage-card='inputs'],
+  [data-active-stage='outputs'] [data-stage-card='engine'] {
+    opacity: 0.42;
+  }
+
+  [data-active-stage='inputs'] [data-stage-card='inputs'],
+  [data-active-stage='engine'] [data-stage-card='engine'],
+  [data-active-stage='outputs'] [data-stage-card='outputs'] {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+</style>
+
+<script>
+  const stageRoot = document.getElementById('hero-automation-stage');
+  const stageCaption = document.getElementById('hero-stage-caption');
+  const stageButtons = document.querySelectorAll<HTMLButtonElement>('[data-stage-btn]');
+
+  const captions: Record<string, string> = {
+    all: 'Digital PDFs, notices and sheets move through structured rules into review-ready outputs.',
+    inputs: 'Inputs — Supported digital PDFs, portal notices and spreadsheets enter a structured intake flow.',
+    engine: 'Process — Purpose-built parsing, validation checks and routing reduce repetitive copy-paste work.',
+    outputs: 'Results — Teams receive formatted Excel sheets, sorted queues and clear review records.',
+  };
+
+  if (stageRoot && stageCaption && stageButtons.length > 0) {
+    stageButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-stage-btn') || 'all';
+        stageRoot.setAttribute('data-active-stage', selected);
+        stageCaption.textContent = captions[selected] ?? captions.all;
+
+        stageButtons.forEach((other) => {
+          other.setAttribute('aria-pressed', String(other === btn));
+        });
+      });
+    });
+  }
+</script>

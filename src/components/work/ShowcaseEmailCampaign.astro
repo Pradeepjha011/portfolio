@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectEntry } from '../../data/projects';
+import CategoryIcon from '../CategoryIcon.astro';
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+---
+
+<article id={project.slug} class="relative border-b border-[var(--color-border)] bg-[var(--color-surface-subtle)] py-16 md:py-24">
+  <div class="site-container">
+    <!-- Editorial Bento Composition -->
+    <div class="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+      <!-- Bento Tile 1: Project Story & Scope -->
+      <div
+        data-reveal
+        class="flex flex-col justify-between rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 lg:col-span-5"
+      >
+        <div>
+          <div class="flex items-center gap-2.5 text-xs tracking-[0.1em] uppercase text-[var(--color-ink-muted)]">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-[var(--radius-xs)] border border-[var(--color-accent-border)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]">
+              <CategoryIcon kind={project.category} class="h-3.5 w-3.5" />
+            </span>
+            <span>{project.sector}</span>
+          </div>
+
+          <h3 class="font-editorial mt-3 text-[length:var(--text-3xl)] font-normal leading-[1.1] tracking-[-0.02em] text-[var(--color-ink)]">
+            {project.title}
+          </h3>
+
+          <p class="mt-4 text-base leading-[1.6] text-[var(--color-ink-secondary)]">
+            {project.headline}
+          </p>
+
+          <dl class="mt-6 space-y-4 border-t border-[var(--color-border)] pt-5">
+            <div>
+              <dt class="text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-[var(--color-ink-muted)]">
+                Problem &rarr; Solution
+              </dt>
+              <dd class="mt-1 text-sm leading-[1.6] text-[var(--color-ink-secondary)]">
+                {project.problem} {project.solution}
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[0.6875rem] font-medium tracking-[0.12em] uppercase text-[var(--color-accent)]">
+                Outcome
+              </dt>
+              <dd class="mt-1 text-sm leading-[1.6] text-[var(--color-ink)]">{project.outcome}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-5">
+          <ul class="flex flex-wrap gap-2" aria-label="Project scope">
+            {
+              project.deliverables.map((item) => (
+                <li class="rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] px-2.5 py-1 text-xs text-[var(--color-ink-secondary)]">
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <a
+            href={`/work/${project.slug}`}
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-accent)] hover:text-[var(--color-accent-hover)]"
+          >
+            <span>View case study</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bento Tile 2: Real Anonymized Campaign Dashboard Screenshot -->
+      {
+        project.heroVisual && (
+          <figure
+            data-reveal
+            class="group flex flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border-strong)] bg-[var(--color-bg)] shadow-[var(--shadow-stage)] transition-colors hover:border-[var(--color-accent-border)] lg:col-span-7"
+          >
+            <div class="overflow-hidden bg-[#060d0c]">
+              <Image
+                src={project.heroVisual.image}
+                alt={project.heroVisual.alt}
+                widths={[800, 1280, 1600]}
+                sizes="(max-width: 1024px) 100vw, 720px"
+                loading="eager"
+                class="h-auto w-full transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.01]"
+              />
+            </div>
+
+            <figcaption class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 text-xs">
+              <span class="text-[var(--color-ink-secondary)]">{project.heroVisual.caption}</span>
+              <span class="font-mono text-[0.625rem] uppercase tracking-[0.06em] text-[var(--color-ink-muted)]">
+                {project.visualDisclaimer}
+              </span>
+            </figcaption>
+          </figure>
+        )
+      }
+
+      <!-- Bento Tile 3: Campaign Preparation -> Sending -> Tracking Flow -->
+      <div
+        data-reveal
+        class="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 lg:col-span-12"
+      >
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)]/70 p-4">
+            <span class="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-[var(--color-ink-muted)]">Prepare</span>
+            <p class="mt-1 text-sm font-medium text-[var(--color-ink)]">Copy Studio &amp; CSV Variables</p>
+            <p class="mt-1 text-xs text-[var(--color-ink-muted)]">
+              Detect columns from uploaded lists and assemble reusable templates.
+            </p>
+          </div>
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-accent-border)] bg-[var(--color-bg)]/70 p-4">
+            <span class="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-[var(--color-accent)]">Dispatch</span>
+            <p class="mt-1 text-sm font-medium text-[var(--color-ink)]">Managed Sender Accounts</p>
+            <p class="mt-1 text-xs text-[var(--color-ink-muted)]">
+              Scheduled batch outreach routed cleanly across configured mailboxes.
+            </p>
+          </div>
+          <div class="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-bg)]/70 p-4">
+            <span class="font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-[var(--color-sage)]">Track</span>
+            <p class="mt-1 text-sm font-medium text-[var(--color-ink)]">Latest Delivery State</p>
+            <p class="mt-1 text-xs text-[var(--color-ink-muted)]">
+              One clear state per recipient message for fast team follow-through.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
